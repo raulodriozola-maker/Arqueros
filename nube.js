@@ -16,7 +16,8 @@
     user_already_exists: 'Ya existe una cuenta con ese correo: tocá «Entrar».',
     weak_password: 'La contraseña es muy débil: usá al menos 8 caracteres, con letras y números.',
     over_email_send_rate_limit: 'Se mandaron muchos correos seguidos. Esperá unos minutos y probá de nuevo.',
-    validation_failed: 'Revisá el correo y la contraseña.'
+    validation_failed: 'Revisá el correo y la contraseña.',
+    same_password: 'Elegí una contraseña distinta de la anterior.'
   };
   async function auth(path, body) {
     const r = await fetch(API + '/auth/v1/' + path, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: J(body) });
@@ -169,8 +170,10 @@
 <label class=blk>Contraseña<input id=nubeP type=password autocomplete=current-password></label>
 ${msg ? `<p class="${esErr ? 'er' : 'mu'}">${esc(msg)}</p>` : ''}
 <div class=row><button class=b id=nubeI>Entrar</button><button class="b s" id=nubeR>Crear cuenta</button><button class="b s" id=nubeX style="margin-left:auto">Cerrar</button></div>
-<p class=mu style="font-size:12px">La primera vez tocá «Crear cuenta»: te llega un correo para confirmarla. Después volvé acá y tocá «Entrar».</p>`;
+<p class=mu style="font-size:12px">La primera vez tocá «Crear cuenta»: te llega un correo para confirmarla. Después volvé acá y tocá «Entrar».</p>
+<p class=mu style="font-size:13px">¿Ya tenés cuenta y no te acordás la contraseña? Escribí tu correo y tocá <a href="#" id=nubeF>Olvidé mi contraseña</a>: te mandamos un correo para elegir una nueva (tus datos no se pierden).</p>`;
     const E = $n('nubeE'), P = $n('nubeP');
+    $n('nubeF').onclick = e => { e.preventDefault(); olvide(); };
     E.value = localStorage.getItem('nube:mail') || ''; (E.value ? P : E).focus();
     P.onkeydown = e => { if (e.key === 'Enter') entrar(); };
     $n('nubeI').onclick = entrar; $n('nubeR').onclick = crear; $n('nubeX').onclick = () => $n('nubeM').classList.remove('on');
@@ -190,6 +193,31 @@ ${msg ? `<p class="${esErr ? 'er' : 'mu'}">${esc(msg)}</p>` : ''}
       else form('Listo: te mandamos un correo a ' + d.email + '. Abrilo, tocá el enlace para confirmar (la página que se abre después puede dar error, no importa) y volvé acá a tocar «Entrar».');
     } catch (e) { form(e.message, true); }
   }
+  // Olvidé la contraseña: Supabase manda un correo con un enlace que vuelve a esta misma página con una sesión de recuperación.
+  async function olvide() {
+    const email = $n('nubeE').value.trim();
+    if (!email) return form('Escribí tu correo arriba y volvé a tocar «Olvidé mi contraseña».', true);
+    localStorage.setItem('nube:mail', email);
+    const red = /^https?:/.test(location.protocol) ? '?redirect_to=' + encodeURIComponent(location.origin + location.pathname) : '';
+    try { await auth('recover' + red, { email }); form('Listo: si ese correo tiene cuenta, te mandamos un enlace a ' + email + '. Abrilo en este mismo teléfono, tocá el enlace y elegí tu contraseña nueva.'); }
+    catch (e) { form(e.message, true); }
+  }
+  function nuevaClave(h) {
+    $n('nubeM').classList.add('on');
+    $n('nubeC').innerHTML = `<h2>Elegí tu contraseña nueva</h2><label class=blk>Contraseña nueva (al menos 8 caracteres)<input id=nubeN type=password autocomplete=new-password></label>
+<p id=nubeNE class=er></p><div class=row><button class=b id=nubeNG>Guardar</button></div>`;
+    $n('nubeNG').onclick = async () => {
+      const p = $n('nubeN').value;
+      if (p.length < 8) { $n('nubeNE').textContent = 'La contraseña tiene que tener al menos 8 caracteres.'; return; }
+      try {
+        const r = await fetch(API + '/auth/v1/user', { method: 'PUT', headers: { apikey: KEY, Authorization: 'Bearer ' + h.at, 'Content-Type': 'application/json' }, body: J({ password: p }) });
+        const u = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(MSG[u.error_code || u.code] || u.msg || ('No se pudo cambiar la contraseña (' + r.status + ').'));
+        await setSes({ access_token: h.at, refresh_token: h.rt, expires_in: h.exp, user: u });
+        await mem('nube:base', null); form(); pinta(); toast('Contraseña cambiada. Conectado a la nube'); sync(true);
+      } catch (e) { $n('nubeNE').textContent = e.message; }
+    };
+  }
   async function salir(silencioso) {
     ses = null; err = ''; last = null;
     await mem('nube:ses', null); await mem('nube:base', null);
@@ -202,5 +230,16 @@ ${msg ? `<p class="${esErr ? 'er' : 'mu'}">${esc(msg)}</p>` : ''}
   window.addEventListener('focus', () => { if (ses && !busy && Date.now() - (last ? last.getTime() : 0) > 20000) sync(); });
   window.addEventListener('online', () => sync());
   setInterval(() => { if (ses && document.visibilityState === 'visible') sync(); }, 90000);
-  (async () => { try { ses = (await mem('nube:ses')) || null; } catch (e) { ses = null; } pinta(); if (ses) sync(); })();
+  (async () => {
+    try { ses = (await mem('nube:ses')) || null; } catch (e) { ses = null; } pinta(); if (ses) sync();
+    // El enlace del correo de "Olvidé mi contraseña" vuelve acá con la sesión de recuperación en la dirección (#...)
+    const hp = new URLSearchParams(location.hash.slice(1));
+    if (hp.get('type') === 'recovery' && hp.get('access_token')) {
+      history.replaceState(null, '', location.pathname + location.search);
+      nuevaClave({ at: hp.get('access_token'), rt: hp.get('refresh_token'), exp: hp.get('expires_in') });
+    } else if (hp.get('error_code') || hp.get('error')) {
+      history.replaceState(null, '', location.pathname + location.search);
+      $n('nubeM').classList.add('on'); form('El enlace del correo venció o ya se usó. Tocá «Olvidé mi contraseña» para pedir otro.', true);
+    }
+  })();
 })();
