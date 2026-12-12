@@ -946,7 +946,8 @@ const setHH=()=>document.documentElement.style.setProperty('--hh',document.query
 setHH();addEventListener('resize',setHH);addEventListener('load',setHH);new ResizeObserver(setHH).observe(document.querySelector('header'));
 // una sola vez: pasa a la biblioteca los ejercicios de las sesiones que ya existían
 {let n=0;S.ses.forEach(s=>{if((s.tar||[]).some(t=>stripN(t.n)&&!t.lid))n+=syncLib(s)});if(n||!S.libv){S.libv=1;sv()}if(n)if(n)setTimeout(()=>toast(n+' ejercicios de tus sesiones se guardaron en la biblioteca'),800)}
-nvb(window.byo&&window.byo.iaAsk?[]:[8]);   // el asistente solo está en el programa de la PCif(VER)addEventListener('load',verComp);else go(10);
+nvb(window.byo&&window.byo.iaAsk?[]:[8]);   // el asistente solo está en el programa de la PC
+if(VER)addEventListener('load',verComp);else go(10);   // al abrir, siempre en Inicio
 document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('img.ph');if(i&&i.src){const z=$('zm');z.querySelector('img').src=i.src;z.classList.add('on')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('zm').classList.remove('on')});
 </script><script src="nube-config.js"></script><script src="nube.js"></script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
