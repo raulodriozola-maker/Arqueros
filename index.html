@@ -112,6 +112,16 @@ header{background:#0b0b0b}header h1,header h1 span{color:#ff8c1a}
 }
 @media screen and (prefers-color-scheme:dark){:root{--bg:#0c0c0c;--cd:#171717;--ln:#2d2d2d;--mu:#a3a3a3;--ink:#ededed;--pr:#f58a1f}}
 @media print{body>*:not(#pv){display:none!important}#pv{display:block;color:#000;background:#fff}body{background:#fff}}
+/* 2026-12-18: arriba solo el título centrado; abajo logo más grande, nombre, fecha y equipo */
+header{position:sticky;justify-content:space-between;min-height:58px}
+header h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;max-width:none!important;font-size:22px}
+.hero img{height:190px}.hero h2{font-size:26px;margin-bottom:8px}
+.hero{flex-wrap:nowrap}.hero>div{flex:1;min-width:0;text-align:center}
+.hrw{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:16px}
+.hrw .eqS,.hrw b{font-family:inherit;font-weight:600;font-size:15px;padding:7px 12px;border-radius:9px;border:1px solid #ff8c1a;background:#1a1208;color:#ff8c1a;max-width:100%}
+.hrw b{display:inline-block}
+@media(max-width:900px){.hero img{height:130px}}
+@media(max-width:600px){header h1{font-size:17px!important}.hero img{height:110px}.hero h2{font-size:21px}.hrw{font-size:14px}}
 </style></head><body><header><button id="sbt" class="sbt" onclick="sbx()" title="Mostrar u ocultar las pestañas" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><h1>Entrenador de <span>Arqueros</span></h1></header><div class="lay"><aside id="sb"><nav id="nv"></nav><div class="sbf">Chupete · Entrenador de arqueros</div></aside><div id="sbx" onclick="sbx()"></div><main>
 <section class="v" id="v0"></section><section class="v" id="v1"></section><section class="v" id="v2"></section><section class="v" id="v3"></section><section class="v" id="v4"></section><section class="v" id="v5"></section><section class="v" id="v6"></section><section class="v" id="v7"></section><section class="v" id="v8"></section><section class="v" id="v9"></section><section class="v" id="v10"></section><section class="v" id="v11"></section></main></div><div id="toast"></div><div id="pv"></div><div id="zm" onclick="this.classList.remove('on')"><img alt=""></div>
 <script>
@@ -151,10 +161,7 @@ function cap(m){const ss=EQ('ses').filter(s=>s.f>=m.ini&&s.f<=m.fin),f=(k,L)=>L.
 function dayGrid(m){const x=met(null,m.ini,m.fin),mx=Math.max(1,...x.L,...x.P);
  return `<div class=dg>${x.ds.map((d,i)=>`<div class="${d===TD?'t':''}"><b>${dn(d)} ${fd(d).slice(0,5)}</b>${sesOn(d).map(s=>`<div style="border-top:1px solid var(--ln);margin-top:4px;padding-top:3px;cursor:pointer" onclick="vS('${s.id}')"><b>${esc(s.tipo||'Sesión')}</b> ${s.h?esc(s.h):''}<br>${dur(s)} min · RPE ${s.rpe||'-'}<br><div class="mu o3" title="${esc(s.obj||'')}">${esc(s.obj||'')}</div></div>`).join('')||'<br><span class=mu>Descanso</span>'}<div class=bar><u class=bp style="height:${x.P[i]/mx*100}%"></u><u class=br style="height:${x.L[i]/mx*100}%"></u></div><span class=mu>Plan ${Q(x.P[i])} · Real ${Q(x.L[i])}</span></div>`).join('')}</div><p class=mu>Barras: <span style="color:#9bb7c9">■</span> carga planificada · <span style="color:var(--pr)">■</span> carga real (promedio del grupo).</p>`}
 /* ---------- PANEL ---------- */
-function hero(){return `<div class="c hero"><img src="${LOGO}" alt="Chupete - Entrenador de arqueros"><div><h2>${esc(eqN())}</h2><div>Hoy: ${['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][new Date(TD+'T12:00').getDay()]} ${fd(TD)}</div><div class=mu>${EQ('arq').length} arqueros · ${EQ('mic').length} microciclos · ${EQ('ses').length} sesiones · ${S.lib.length} ejercicios en la biblioteca</div></div></div>`}
-function heroIni(){return `<div class="c hero"><img src="${LOGO}" alt="Chupete - Entrenador de arqueros"><div style="flex:1;min-width:0"><h2>Entrenador Arqueros</h2><div id=hIniF>${fHora()}</div></div></div>`}
-function fHora(){const d=new Date();return ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][d.getDay()]+' '+fd(TD)+' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
-setInterval(()=>{const e=document.getElementById('hIniF');if(e)e.textContent=fHora()},15000);
+function hero(){return `<div class="c hero"><img src="${LOGO}" alt="Chupete - Entrenador de arqueros"><div><h2>Raúl Odriozola</h2><div class=hrw><span>${['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][new Date(TD+'T12:00').getDay()]} ${fd(TD)}</span>${VER?`<b>${esc(eqN())}</b>`:`<select class=eqS onchange="eqSel(this.value)" onfocus="eqPinta()" title="Equipo o curso con el que estás trabajando"></select>`}</div></div></div>`}
 function rp(){rp_();$('v0').insertAdjacentHTML('afterbegin',hero())}
 /* Panel (2026-12-10): todo cerrado; cada microciclo muestra su información al desplegarlo */
 function rp_(){const ord=(a,b)=>(a.f+(a.h||'')).localeCompare(b.f+(b.h||'')),M=EQ('mic').slice().sort((a,b)=>b.ini.localeCompare(a.ini)),sueltas=EQ('ses').filter(s=>!micOf(s)).sort(ord);
@@ -883,18 +890,18 @@ const eqD=x=>x.eq||'e0',eqL=()=>{const L=(S.eq||[]).slice();if(!L.some(e=>e.id==
 let CE='e0';try{CE=VER?'e0':localStorage.getItem('eq')||'e0'}catch(e){}
 const EQ=k=>S[k].filter(x=>eqD(x)===CE),eqN=()=>(eqL().find(e=>e.id===CE)||eqL()[0]).n;
 let eqPrev='';
-function eqPinta(){const b=$('eqS');if(!b)return;if(!eqL().some(e=>e.id===CE))CE='e0';const h=eqL().map(e=>`<option value="${esc(e.id)}">${esc(e.n)}</option>`).join('')+'<option value="+">+ Nuevo equipo…</option><option value="r">✏ Cambiar el nombre…</option>';if(h!==eqPrev){b.innerHTML=h;eqPrev=h}b.value=CE}
+function eqPinta(){if(!eqL().some(e=>e.id===CE))CE='e0';const h=eqL().map(e=>`<option value="${esc(e.id)}">${esc(e.n)}</option>`).join('')+'<option value="+">+ Nuevo equipo…</option><option value="r">✏ Cambiar el nombre…</option>';document.querySelectorAll('.eqS').forEach(b=>{if(b.dataset.h!==h||eqPrev!==h){b.innerHTML=h;b.dataset.h=h}b.value=CE});eqPrev=h}
 function eqIr(id){CE=id;try{localStorage.setItem('eq',id)}catch(e){}ES=EM=MS=VS=null;SQ=SM=CGM=CGS=CG1=CG2='';PF={m:'',s:''};eqPinta();go(CUR);toast('Equipo: '+eqN())}
-function eqSel(v){const b=$('eqS');if(v!=='+'&&v!=='r'){if((ES||EM)&&!confirm('Hay algo sin guardar. ¿Cambiar de equipo igual?')){b.value=CE;return}return eqIr(v)}
- b.value=CE;const nv=v==='+';
+function eqSel(v){if(v!=='+'&&v!=='r'){if((ES||EM)&&!confirm('Hay algo sin guardar. ¿Cambiar de equipo igual?')){eqPinta();return}return eqIr(v)}
+ eqPinta();const nv=v==='+';
  $('eqM').innerHTML=`<div class=c><h2>${nv?'Nuevo equipo':'Nombre del equipo'}</h2><input id=eqI value="${nv?'':esc(eqN())}" placeholder="Por ejemplo: Porongos" style="width:100%"><div class=row style="margin:12px 0 0"><button class=b onclick="eqOk(${nv})">${nv?'Crear':'Guardar'}</button><button class="b s" onclick="$('eqM').classList.remove('on')">Cancelar</button></div></div>`;$('eqM').classList.add('on');$('eqI').focus();$('eqI').onkeydown=e=>{if(e.key==='Enter')eqOk(nv)}}
 function eqOk(nv){const n=$('eqI').value.trim();if(!n)return toast('Poné el nombre del equipo');if(eqL().some(e=>e.n.toLowerCase()===n.toLowerCase()&&(nv||e.id!==CE)))return toast('Ya hay un equipo con ese nombre');
  S.eq=eqL();let id=CE;if(nv){id=uid();S.eq.push({id,n})}else S.eq=S.eq.map(e=>e.id===id?{...e,n}:e);sv();$('eqM').classList.remove('on');eqPrev='';eqIr(id)}
-if(!VER){document.querySelector('header').insertAdjacentHTML('beforeend','<label id=eqW>Equipo <select id=eqS onchange="eqSel(this.value)" onfocus="eqPinta()"></select></label>');document.body.insertAdjacentHTML('beforeend','<div id=eqM></div>')}
+if(!VER){document.body.insertAdjacentHTML('beforeend','<div id=eqM></div>')}
 /* INICIO: botones a todas las pestañas, por categoría (2026-12-10). Usa los mismos botones del menú. */
 const INI=[['Planificación','#ff8c1a',[0,1,2]],['Trabajo','#4a9fe8',[6,3]],['Arqueros','#35b27a',[4,9,11,7]],['Herramientas','#a78bfa',[8,5]]];
 function rin(){const hay=i=>$('nv').querySelector(`button[data-i="${i}"]`);
- $('v10').innerHTML=heroIni()+(hay(11)?`<button class="b vg" onclick="parVivo()">⏱ Partido en vivo</button>`:'')+`<div class=ini>${INI.map(([n,c,L])=>`<div class=inc style="--c:${c}"><p>${n}</p>${L.filter(hay).map(i=>{const x=NV.find(v=>v[0]===i);return `<button onclick="$('nv').querySelector('button[data-i=&quot;${i}&quot;]').click()"><svg viewBox="0 0 24 24">${NVI[x[2]]}</svg>${x[1]}</button>`}).join('')}</div>`).join('')}</div>`}
+ $('v10').innerHTML=hero()+(hay(11)?`<button class="b vg" onclick="parVivo()">⏱ Partido en vivo</button>`:'')+`<div class=ini>${INI.map(([n,c,L])=>`<div class=inc style="--c:${c}"><p>${n}</p>${L.filter(hay).map(i=>{const x=NV.find(v=>v[0]===i);return `<button onclick="$('nv').querySelector('button[data-i=&quot;${i}&quot;]').click()"><svg viewBox="0 0 24 24">${NVI[x[2]]}</svg>${x[1]}</button>`}).join('')}</div>`).join('')}</div>`}
 /* PARTIDOS: lo que rinde cada arquero en el partido (2026-12-10) */
 let PE=null;
 const parDe=(a,desde,hasta)=>(S.par||[]).filter(p=>p.a===a&&p.f>=(desde||'')&&p.f<=(hasta||'9999')).sort((x,y)=>y.f.localeCompare(x.f));
@@ -944,7 +951,6 @@ function nvb(skip){$('nv').innerHTML=NV.filter(([i])=>!(skip||[]).includes(i)).m
 // ☰: en la PC achica la barra a solo íconos (y lo recuerda); en el celular la abre o la cierra encima de la pantalla
 function sbx(){if(innerWidth<=700){document.body.classList.toggle('sbo');return}document.body.classList.toggle('sbc');try{localStorage.setItem('sbc',document.body.classList.contains('sbc')?'1':'')}catch(e){}}
 try{if(localStorage.getItem('sbc'))document.body.classList.add('sbc')}catch(e){}
-$('sbt').insertAdjacentHTML('afterend','<img class=hl src="'+LOGO+'" alt="Chupete - Entrenador de arqueros">');
 const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px'); // alto del encabezado fijo
 setHH();addEventListener('resize',setHH);addEventListener('load',setHH);new ResizeObserver(setHH).observe(document.querySelector('header'));
 // una sola vez: pasa a la biblioteca los ejercicios de las sesiones que ya existían
