@@ -101,24 +101,25 @@ table{font-size:13px}th,td{padding:5px 6px}.hero img{height:96px}.hero{gap:10px}
 .gv{width:24px;max-width:45%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.gv u{display:block;width:100%;border-radius:4px 4px 0 0;text-decoration:none}.gv span{font-size:11px;margin-bottom:3px;white-space:nowrap}
 .gax{display:flex;gap:8px;margin-top:6px;font-size:12px;color:var(--mu);text-align:center}.gax>div{flex:1;min-width:0;overflow:hidden}
 @media screen and (max-width:700px){.c{padding:12px}.m{margin-top:12px}main{padding:10px 8px 20px}.fi>summary{gap:10px;flex-wrap:wrap}.fd{width:58px}.fn{display:none}.fx{padding-left:4px}}
-/* prueba de colores: negro y naranja (2026-12-10). Para volver atrás, borrar este bloque */
+/* prueba de colores: negro y verde (antes naranja, cambiado 2026-12-18). Para volver atrás, borrar este bloque */
 @media screen{
-:root{--pr:#c25e05}
-header{background:#0b0b0b}header h1,header h1 span{color:#ff8c1a}
-#sb{--cd:#242424;--ink:#f2f2f2;--mu:#a8a8a8;--pr:#ff8c1a;--ac:#ff8c1a;background:#111;border-right-color:#222}
-#sb nav .nti{color:#ff8c1a}#sb nav .nsep,#sb .sbf{border-color:#2a2a2a}#sb nav .nsep{background:#2a2a2a}#sb nav button:hover{background:rgba(255,140,26,.14)}
-.c h2,.pl>summary b,.hero h2{color:var(--pr)}.hero{background:#0b0b0b;border-color:#2c2c2c}.hero h2{color:#ff8c1a}
-.chip:has(input:checked){background:rgba(255,140,26,.16)}nav button.on{box-shadow:none}
+:root{--pr:#1f8a4c}
+header{background:#0b0b0b}header h1,header h1 span{color:#6FD98B}
+#sb{--cd:#242424;--ink:#f2f2f2;--mu:#a8a8a8;--pr:#6FD98B;--ac:#6FD98B;background:#111;border-right-color:#222}
+#sb nav .nti{color:#6FD98B}#sb nav .nsep,#sb .sbf{border-color:#2a2a2a}#sb nav .nsep{background:#2a2a2a}#sb nav button:hover{background:rgba(111,217,139,.14)}
+.c h2,.pl>summary b,.hero h2{color:var(--pr)}.hero{background:#0b0b0b;border-color:#2c2c2c}.hero h2{color:#6FD98B}
+.chip:has(input:checked){background:rgba(111,217,139,.16)}nav button.on{box-shadow:none}
 }
-@media screen and (prefers-color-scheme:dark){:root{--bg:#0c0c0c;--cd:#171717;--ln:#2d2d2d;--mu:#a3a3a3;--ink:#ededed;--pr:#f58a1f}}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#0c0c0c;--cd:#171717;--ln:#2d2d2d;--mu:#a3a3a3;--ink:#ededed;--pr:#2fae62}}
 @media print{body>*:not(#pv){display:none!important}#pv{display:block;color:#000;background:#fff}body{background:#fff}}
 /* 2026-12-18: arriba solo el título centrado; abajo logo más grande, nombre, fecha y equipo */
 header{position:sticky;justify-content:space-between;min-height:58px}
 header h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;max-width:none!important;font-size:22px}
 .hero img{height:190px}.hero h2{font-size:26px;margin-bottom:8px}
-.hero{flex-wrap:nowrap}.hero>div{flex:1;min-width:0;text-align:center}
-.hrw{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:16px}
-.hrw .eqS,.hrw b{font-family:inherit;font-weight:600;font-size:15px;padding:7px 12px;border-radius:9px;border:1px solid #ff8c1a;background:#1a1208;color:#ff8c1a;max-width:100%}
+.hero{flex-wrap:nowrap;justify-content:center;gap:200px}.hero>div{min-width:0;text-align:center}
+@media(max-width:900px){.hero{gap:90px}}@media(max-width:600px){.hero{gap:20px}}
+.hrw{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:16px;color:#e8e8e8}
+.hrw .eqS,.hrw b{font-family:inherit;font-weight:600;font-size:15px;padding:7px 12px;border-radius:9px;border:1px solid #6FD98B;background:#0c1d13;color:#6FD98B;max-width:100%}
 .hrw b{display:inline-block}
 @media(max-width:900px){.hero img{height:130px}}
 @media(max-width:600px){header h1{font-size:17px!important}.hero img{height:110px}.hero h2{font-size:21px}.hrw{font-size:14px}}
@@ -899,7 +900,7 @@ function eqOk(nv){const n=$('eqI').value.trim();if(!n)return toast('Poné el nom
  S.eq=eqL();let id=CE;if(nv){id=uid();S.eq.push({id,n})}else S.eq=S.eq.map(e=>e.id===id?{...e,n}:e);sv();$('eqM').classList.remove('on');eqPrev='';eqIr(id)}
 if(!VER){document.body.insertAdjacentHTML('beforeend','<div id=eqM></div>')}
 /* INICIO: botones a todas las pestañas, por categoría (2026-12-10). Usa los mismos botones del menú. */
-const INI=[['Planificación','#ff8c1a',[0,1,2]],['Trabajo','#4a9fe8',[6,3]],['Arqueros','#35b27a',[4,9,11,7]],['Herramientas','#a78bfa',[8,5]]];
+const INI=[['Planificación','#6FD98B',[0,1,2]],['Trabajo','#4a9fe8',[6,3]],['Arqueros','#ff7f6e',[4,9,11,7]],['Herramientas','#a78bfa',[8,5]]];
 function rin(){const hay=i=>$('nv').querySelector(`button[data-i="${i}"]`);
  $('v10').innerHTML=hero()+(hay(11)?`<button class="b vg" onclick="parVivo()">⏱ Partido en vivo</button>`:'')+`<div class=ini>${INI.map(([n,c,L])=>`<div class=inc style="--c:${c}"><p>${n}</p>${L.filter(hay).map(i=>{const x=NV.find(v=>v[0]===i);return `<button onclick="$('nv').querySelector('button[data-i=&quot;${i}&quot;]').click()"><svg viewBox="0 0 24 24">${NVI[x[2]]}</svg>${x[1]}</button>`}).join('')}</div>`).join('')}</div>`}
 /* PARTIDOS: lo que rinde cada arquero en el partido (2026-12-10) */
