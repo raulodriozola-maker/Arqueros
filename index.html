@@ -152,6 +152,9 @@ function dayGrid(m){const x=met(null,m.ini,m.fin),mx=Math.max(1,...x.L,...x.P);
  return `<div class=dg>${x.ds.map((d,i)=>`<div class="${d===TD?'t':''}"><b>${dn(d)} ${fd(d).slice(0,5)}</b>${sesOn(d).map(s=>`<div style="border-top:1px solid var(--ln);margin-top:4px;padding-top:3px;cursor:pointer" onclick="vS('${s.id}')"><b>${esc(s.tipo||'Sesión')}</b> ${s.h?esc(s.h):''}<br>${dur(s)} min · RPE ${s.rpe||'-'}<br><div class="mu o3" title="${esc(s.obj||'')}">${esc(s.obj||'')}</div></div>`).join('')||'<br><span class=mu>Descanso</span>'}<div class=bar><u class=bp style="height:${x.P[i]/mx*100}%"></u><u class=br style="height:${x.L[i]/mx*100}%"></u></div><span class=mu>Plan ${Q(x.P[i])} · Real ${Q(x.L[i])}</span></div>`).join('')}</div><p class=mu>Barras: <span style="color:#9bb7c9">■</span> carga planificada · <span style="color:var(--pr)">■</span> carga real (promedio del grupo).</p>`}
 /* ---------- PANEL ---------- */
 function hero(){return `<div class="c hero"><img src="${LOGO}" alt="Chupete - Entrenador de arqueros"><div><h2>${esc(eqN())}</h2><div>Hoy: ${['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][new Date(TD+'T12:00').getDay()]} ${fd(TD)}</div><div class=mu>${EQ('arq').length} arqueros · ${EQ('mic').length} microciclos · ${EQ('ses').length} sesiones · ${S.lib.length} ejercicios en la biblioteca</div></div></div>`}
+function heroIni(){return `<div class="c hero"><img src="${LOGO}" alt="Chupete - Entrenador de arqueros"><div style="flex:1;min-width:0"><h2>Entrenador Arqueros</h2><div id=hIniF>${fHora()}</div></div></div>`}
+function fHora(){const d=new Date();return ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][d.getDay()]+' '+fd(TD)+' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+setInterval(()=>{const e=document.getElementById('hIniF');if(e)e.textContent=fHora()},15000);
 function rp(){rp_();$('v0').insertAdjacentHTML('afterbegin',hero())}
 /* Panel (2026-12-10): todo cerrado; cada microciclo muestra su información al desplegarlo */
 function rp_(){const ord=(a,b)=>(a.f+(a.h||'')).localeCompare(b.f+(b.h||'')),M=EQ('mic').slice().sort((a,b)=>b.ini.localeCompare(a.ini)),sueltas=EQ('ses').filter(s=>!micOf(s)).sort(ord);
@@ -891,7 +894,7 @@ if(!VER){document.querySelector('header').insertAdjacentHTML('beforeend','<label
 /* INICIO: botones a todas las pestañas, por categoría (2026-12-10). Usa los mismos botones del menú. */
 const INI=[['Planificación','#ff8c1a',[0,1,2]],['Trabajo','#4a9fe8',[6,3]],['Arqueros','#35b27a',[4,9,11,7]],['Herramientas','#a78bfa',[8,5]]];
 function rin(){const hay=i=>$('nv').querySelector(`button[data-i="${i}"]`);
- $('v10').innerHTML=hero()+(hay(11)?`<button class="b vg" onclick="parVivo()">⏱ Partido en vivo</button>`:'')+`<div class=ini>${INI.map(([n,c,L])=>`<div class=inc style="--c:${c}"><p>${n}</p>${L.filter(hay).map(i=>{const x=NV.find(v=>v[0]===i);return `<button onclick="$('nv').querySelector('button[data-i=&quot;${i}&quot;]').click()"><svg viewBox="0 0 24 24">${NVI[x[2]]}</svg>${x[1]}</button>`}).join('')}</div>`).join('')}</div>`}
+ $('v10').innerHTML=heroIni()+(hay(11)?`<button class="b vg" onclick="parVivo()">⏱ Partido en vivo</button>`:'')+`<div class=ini>${INI.map(([n,c,L])=>`<div class=inc style="--c:${c}"><p>${n}</p>${L.filter(hay).map(i=>{const x=NV.find(v=>v[0]===i);return `<button onclick="$('nv').querySelector('button[data-i=&quot;${i}&quot;]').click()"><svg viewBox="0 0 24 24">${NVI[x[2]]}</svg>${x[1]}</button>`}).join('')}</div>`).join('')}</div>`}
 /* PARTIDOS: lo que rinde cada arquero en el partido (2026-12-10) */
 let PE=null;
 const parDe=(a,desde,hasta)=>(S.par||[]).filter(p=>p.a===a&&p.f>=(desde||'')&&p.f<=(hasta||'9999')).sort((x,y)=>y.f.localeCompare(x.f));
