@@ -331,7 +331,7 @@ const shtml=s=>{const m=micOf(s);return `<div style="display:flex;align-items:ce
 const fmtD=s=>esc(s).replace(/(^|\n)([ \t]*(?:[-•*·]|\d+[.)])?[ \t]*)([A-Za-zÁÉÍÓÚÑÜáéíóúñü][^:\n<,.;]{0,40}:)/g,'$1$2<b>$3</b>');
 const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'_'),fnm=(s,p)=>p+'_'+s.f+'_'+slug(s.tipo||'sesion')+'.pdf';
 /* ---------- compartir el programa: link de un solo uso, solo para ver ---------- */
-const WEB='https://magnificent-bonbon-a77401.netlify.app/';
+const WEB='https://raulodriozola-maker.github.io/Arqueros/';
 async function compA(){const b=$('cpl');if(!window.nubeCompartir)return toast('Para compartir hace falta internet y entrar a tu cuenta con el botón «Nube»');
  b.innerHTML='<p class=mu>Armando el link…</p>';
  try{const img={};for(const k of imgKeys()){const d=await idb('get','img:'+k);if(d)img[k]=d}
