@@ -1030,4 +1030,18 @@ nvb(window.byo&&window.byo.iaAsk?[]:[8]);   // el asistente solo está en el pro
 if(VER)addEventListener('load',verComp);else go(10);   // al abrir, siempre en Inicio
 document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('img.ph');if(i&&i.src){const z=$('zm');z.querySelector('img').src=i.src;z.classList.add('on')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('zm').classList.remove('on')});
+// Actualización sola: al abrir o volver al programa mira si hay otra versión publicada y se recarga.
+// Solo desde Inicio, sin ventanas abiertas (nunca con algo a medio cargar), y una sola vez por versión. VAPP tiene que ser igual al CACHE de sw.js.
+const VAPP='arqueros-202612262400';
+async function buscaVer(){
+  if(VER||window.byo||!location.protocol.startsWith('http')||document.visibilityState!=='visible')return;
+  try{
+    const q=await fetch('sw.js',{cache:'no-store'}),n=q.ok&&((await q.text()).match(/CACHE = '([^']+)'/)||[])[1];
+    if(!n||n===VAPP||sessionStorage.getItem('vrec')===n)return;
+    const r=await fetch('./',{cache:'reload'});if(!r.ok||!(await r.text()).includes("VAPP='"+n+"'"))return; // todavía no terminó de publicarse
+    if(!$('v10').classList.contains('on')||LVB||document.querySelector('#eqM.on,#nubeM.on,#zm.on,#vamod,#ordmod'))return;
+    sessionStorage.setItem('vrec',n);location.reload();
+  }catch(e){}   // sin internet: sigue con la que tiene
+}
+addEventListener('load',buscaVer);document.addEventListener('visibilitychange',buscaVer);setInterval(buscaVer,300000);
 </script><script src="nube-config.js"></script><script src="nube.js"></script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
