@@ -1,10 +1,8 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f5c8a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arqueros"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png?v=2"><title>Entrenador de Arqueros</title><style>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arqueros"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png?v=2"><title>Entrenador de Arqueros</title><style>
 .o3{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:280px;white-space:normal;overflow-wrap:anywhere}
 td .o3{width:260px;min-width:260px;max-width:260px;line-height:1.45;height:4.35em}
 .c3{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;height:4.35em;width:190px;min-width:190px}
 :root{--bg:#eef2f4;--cd:#fff;--ink:#14212b;--mu:#5d6d7a;--pr:#0f5c8a;--ac:#e07b1a;--ln:#d9e0e5;--ok:#2e8b57;--bd:#c0392b;--wr:#c98a0a;--sb:#e8f2f9;--sbl:#cfe0ec}
-@media(prefers-color-scheme:dark){:root{--bg:#10171c;--cd:#18222a;--ink:#e6edf1;--mu:#93a3ae;--pr:#2f7fb0;--ac:#f0954a;--ln:#2b3943;--ok:#4fc283;--bd:#ef6a5b;--wr:#e6b84a;--sb:#e8f2f9;--sbl:#cfe0ec}}
-/* barra lateral siempre celeste claro, también con Windows en modo oscuro */
 #sb{--cd:#fff;--ink:#14212b;--mu:#5d6d7a;--pr:#0f5c8a;--ac:#e07b1a;color:var(--ink)}
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
 /* asistente IA */
@@ -110,7 +108,6 @@ header{background:#0b0b0b}header h1,header h1 span{color:#6FD98B}
 .c h2,.pl>summary b,.hero h2{color:var(--pr)}.hero{background:#0b0b0b;border-color:#2c2c2c}.hero h2{color:#6FD98B}
 .chip:has(input:checked){background:rgba(111,217,139,.16)}nav button.on{box-shadow:none}
 }
-@media screen and (prefers-color-scheme:dark){:root{--bg:#0c0c0c;--cd:#171717;--ln:#2d2d2d;--mu:#a3a3a3;--ink:#ededed;--pr:#2fae62}}
 @media print{body>*:not(#pv){display:none!important}#pv{display:block;color:#000;background:#fff}body{background:#fff}}
 /* 2026-12-18: arriba solo el título centrado; abajo logo más grande, nombre, fecha y equipo */
 header{position:sticky;justify-content:space-between;min-height:58px}
@@ -140,6 +137,17 @@ header h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);whit
 .plnl .plr>b{background:#dcf5dc;padding:4px 6px;border-radius:4px}.plnl .plr>span{background:#e8e8e8;border-radius:4px;padding:4px 0;color:#000}
 .plnl .plb button{background:#fff;border-color:#9e9e9e;color:#fff}.plnl .plb button.si{background:#22a85e;border-color:#22a85e}.plnl .plb button.no{background:#d64545;border-color:#d64545}.plnl .plgira{background:#e3f4e8;color:#1f6b3a}
 .plnl .b.s{background:#fff;color:#1f6b3a;border-color:#1f6b3a}.plnl .plg label{background:#9ccaf5;color:#000;font-weight:700;padding:5px 6px 6px;border-radius:6px;text-transform:uppercase;font-size:11px}.plnl .plg input{font-weight:400;text-transform:none;font-size:14px}@media(max-width:600px){header h1{font-size:17px!important}.hero img{height:110px}.hero h2{font-size:21px}.hrw{font-size:14px}}
+/* 2026-12-26: modo claro siempre, aunque el celular o la PC estén en modo oscuro. Para volver al negro y verde, borrar este bloque */
+@media screen{
+:root{color-scheme:light;--pr:#1b7a43}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--ln);box-shadow:0 1px 4px rgba(0,0,0,.07)}header h1,header h1 span{color:var(--pr)}
+.sbt{color:var(--ink)}.sbt:hover{background:rgba(27,122,67,.1)}
+header #nubeB{background:#eef7f1;color:var(--pr);border-color:#bfdcc9}
+#sb{--cd:#e3f3e9;--ink:#14212b;--mu:#5d6d7a;--pr:#1b7a43;--ac:#1b7a43;background:#fff;border-right-color:var(--ln)}
+#sb nav .nti{color:var(--pr)}#sb nav .nsep{background:var(--ln)}#sb .sbf{border-color:var(--ln)}#sb nav button:hover{background:rgba(27,122,67,.08)}
+.hero{background:#fff;color:var(--ink);border-color:var(--ln)}.hero h2{color:var(--pr)}.hero .mu{color:var(--mu)}
+.hrw{color:var(--ink)}.hrw .eqS,.hrw b{background:#eef7f1;color:var(--pr);border-color:var(--pr)}
+}
 </style></head><body><header><button id="sbt" class="sbt" onclick="sbx()" title="Mostrar u ocultar las pestañas" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><h1>Entrenador de <span>Arqueros</span></h1></header><div class="lay"><aside id="sb"><nav id="nv"></nav><div class="sbf">Chupete · Entrenador de arqueros</div></aside><div id="sbx" onclick="sbx()"></div><main>
 <section class="v" id="v0"></section><section class="v" id="v1"></section><section class="v" id="v2"></section><section class="v" id="v3"></section><section class="v" id="v4"></section><section class="v" id="v5"></section><section class="v" id="v6"></section><section class="v" id="v7"></section><section class="v" id="v8"></section><section class="v" id="v9"></section><section class="v" id="v10"></section><section class="v" id="v11"></section></main></div><div id="toast"></div><div id="pv"></div><div id="zm" onclick="this.classList.remove('on')"><img alt=""></div>
 <script>
@@ -920,7 +928,7 @@ function eqOk(nv){const n=$('eqI').value.trim();if(!n)return toast('Poné el nom
  S.eq=eqL();let id=CE;if(nv){id=uid();S.eq.push({id,n})}else S.eq=S.eq.map(e=>e.id===id?{...e,n}:e);sv();$('eqM').classList.remove('on');eqPrev='';eqIr(id)}
 if(!VER){document.body.insertAdjacentHTML('beforeend','<div id=eqM></div>')}
 /* INICIO: botones a todas las pestañas, por categoría (2026-12-10). Usa los mismos botones del menú. */
-const INI=[['Planificación','#6FD98B',[0,1,2]],['Trabajo','#4a9fe8',[6,3]],['Arqueros','#ff7f6e',[4,9,11,7]],['Herramientas','#a78bfa',[8,5]]];
+const INI=[['Planificación','#1b7a43',[0,1,2]],['Trabajo','#1f6fb2',[6,3]],['Arqueros','#c8432f',[4,9,11,7]],['Herramientas','#6d4fd0',[8,5]]];
 function rin(){const hay=i=>$('nv').querySelector(`button[data-i="${i}"]`);
  $('v10').innerHTML=hero()+(hay(11)?`<button class="b vg" onclick="parVivo()">⏱ Partido en vivo</button>`:'')+`<div class=ini>${INI.map(([n,c,L])=>`<div class=inc style="--c:${c}"><p>${n}</p>${L.filter(hay).map(i=>{const x=NV.find(v=>v[0]===i);return `<button onclick="$('nv').querySelector('button[data-i=&quot;${i}&quot;]').click()"><svg viewBox="0 0 24 24">${NVI[x[2]]}</svg>${x[1]}</button>`}).join('')}</div>`).join('')}</div>`}
 /* PARTIDOS: lo que rinde cada arquero en el partido (2026-12-10) */
